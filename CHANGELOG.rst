@@ -6,6 +6,8 @@ Next version
 
 - Restyled the pages of ``only_staff`` and ``ip_networks_only``. The staff
   login link now redirects back to the requested page.
+- Added the ``speakeasy`` middleware which protects the site with a simple
+  password form and a session cookie.
 
 0.7 (2025-01-17)
 ~~~~~~~~~~~~~~~~

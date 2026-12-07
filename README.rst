@@ -37,3 +37,19 @@ authorization requirement.
 
 Requires a list of networks in the ``IP_NETWORKS`` setting. The default is
 ``127.0.0.0/8``. The ``IP_NETWORKS_EXEMPT`` setting exists.
+
+
+``curtains.middleware.speakeasy``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Shows a simple password form (no username) instead of the site. Useful when
+basic authentication is blocked by the browser or awkward to explain. Set
+``SPEAKEASY_PASSWORD`` to the password, e.g. ``SPEAKEASY_PASSWORD =
+"swordfish"``. Visitors who enter the correct password get a session cookie,
+so they stay in until they close the browser. There is no logout. Changing
+the password (or ``SECRET_KEY``) locks everyone out again.
+
+Unauthenticated requests get a ``401 Unauthorized`` response containing the
+form. ``SPEAKEASY_EXEMPT`` can be set to a regex or a list of path prefixes to
+exempt from the password requirement, e.g. for health checks:
+``SPEAKEASY_EXEMPT = ["/healthz", "/readyz"]``.
