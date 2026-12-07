@@ -16,7 +16,9 @@ class Speakeasy(TestCase):
         self.assertEqual(response["WWW-Authenticate"], 'Form realm="speakeasy"')
         self.assertEqual(response["Cache-Control"], "no-store")
         self.assertContains(response, 'type="password"', status_code=401)
-        self.assertContains(response, 'autocomplete="current-password"', status_code=401)
+        self.assertContains(
+            response, 'autocomplete="current-password"', status_code=401
+        )
         self.assertNotIn(COOKIE_NAME, response.cookies)
 
         response = self.client.post("/answer/?a=b", {FIELD_NAME: "wrong"})
