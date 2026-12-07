@@ -1,8 +1,10 @@
 import ipaddress
 import re
+from html import escape
 
 from django.conf import settings
-from django.http import HttpResponse
+
+from .page import page_response
 
 
 IP_NETWORKS = [
@@ -10,14 +12,8 @@ IP_NETWORKS = [
     for spec in getattr(settings, "IP_NETWORKS", ["127.0.0.0/8"])
 ]
 
-BLOCKED_PAGE = """
-<!DOCTYPE html>
-<html>
-<body>
-<h1>Unexpected IP address</h1>
-<p>Your IP %s is not in the allowlist, sorry.</p>
-</body>
-</html>
+BLOCKED_BODY = """\
+<p>Your IP address %s is not on the allowlist, sorry.</p>
 """
 
 
@@ -40,6 +36,8 @@ def ip_networks_only(get_response):
         ip = ipaddress.ip_address(visitor_ip_address(request))
         if any(ip in network for network in IP_NETWORKS):
             return get_response(request)
-        return HttpResponse(BLOCKED_PAGE % ip, content_type="text/html", status=403)
+        return page_response(
+            "Unexpected IP address", BLOCKED_BODY % escape(str(ip)), status=403
+        )
 
     return middleware

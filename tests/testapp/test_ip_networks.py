@@ -12,7 +12,7 @@ class IPNetworksOnly(TestCase):
         self.assertEqual(response.status_code, 404)
 
         response = self.client.get("/", HTTP_X_FORWARDED_FOR="1.1.1.1")
-        self.assertEqual(response.status_code, 403)
+        self.assertContains(response, "Your IP address 1.1.1.1", status_code=403)
 
     @override_settings(
         IP_NETWORKS_EXEMPT=r"^/answer/",

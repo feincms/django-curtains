@@ -4,6 +4,9 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
+- Restyled the pages of ``only_staff`` and ``ip_networks_only``. The staff
+  login link now redirects back to the requested page.
+
 0.7 (2025-01-17)
 ~~~~~~~~~~~~~~~~
 

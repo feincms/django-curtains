@@ -12,7 +12,7 @@ from curtains.only_staff import convert_list_to_re
 class OnlyStaff(TestCase):
     def test_middleware(self):
         response = self.client.get("/")
-        self.assertEqual(response.status_code, 403)
+        self.assertContains(response, 'href="/admin/login/?next=%2F"', status_code=403)
 
         response = self.client.get("/admin/")
         self.assertEqual(response.status_code, 302)
