@@ -4,6 +4,8 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
+- Dropped Python<3.10 and Django<4.2, added Django 6.0, 6.1 and Python 3.14,
+  3.15.
 - Restyled the pages of ``only_staff`` and ``ip_networks_only``. The staff
   login link now redirects back to the requested page.
 - Added the ``speakeasy`` middleware which protects the site with a simple
