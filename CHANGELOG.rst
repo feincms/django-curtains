@@ -4,6 +4,9 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
+0.8 (2026-12-07)
+~~~~~~~~~~~~~~~~
+
 - Dropped Python<3.10 and Django<4.2, added Django 6.0, 6.1 and Python 3.14,
   3.15.
 - Restyled the pages of ``only_staff`` and ``ip_networks_only``. The staff
