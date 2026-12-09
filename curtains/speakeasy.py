@@ -25,7 +25,7 @@ SPEAKEASY_FORM = """\
 
 
 def _token(password):
-    return salted_hmac("curtains.speakeasy", password).hexdigest()
+    return salted_hmac("curtains.speakeasy", password, algorithm="sha256").hexdigest()
 
 
 def _page(request, *, error=False):

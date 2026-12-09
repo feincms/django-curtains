@@ -1,3 +1,5 @@
+import warnings
+
 from django.conf import settings
 from django.test import TestCase
 from django.test.utils import override_settings
@@ -38,6 +40,13 @@ class Speakeasy(TestCase):
         response = self.client.get("/answer/")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.content, b"42")
+
+    def test_no_deprecation_warning(self):
+        # Django 6.1 deprecates salted_hmac() without an explicit algorithm
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            self.client.post("/answer/", {FIELD_NAME: "swordfish"})
+            self.assertEqual(self.client.get("/answer/").status_code, 200)
 
     def test_forged_cookie(self):
         self.client.cookies[COOKIE_NAME] = "swordfish"
