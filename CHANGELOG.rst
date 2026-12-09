@@ -4,6 +4,9 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
+0.8.1 (2026-12-09)
+~~~~~~~~~~~~~~~~~~
+
 - Fixed the ``RemovedInDjango2028Warning`` of ``speakeasy`` by signing its
   cookie with SHA256. Existing cookies are invalid, everyone enters the
   password once more.
