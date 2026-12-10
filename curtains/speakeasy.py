@@ -5,6 +5,7 @@ from django.conf import settings
 from django.http import HttpResponseRedirect
 from django.utils.crypto import constant_time_compare, salted_hmac
 
+from .basic_auth import parse_basic_authorization
 from .only_staff import convert_list_to_re
 from .page import page_response
 
@@ -54,6 +55,16 @@ def speakeasy(get_response):
         token = _token(settings.SPEAKEASY_PASSWORD)
         if constant_time_compare(request.COOKIES.get(COOKIE_NAME, ""), token):
             return get_response(request)
+
+        # Clients which cannot fill in the form (health checks, curl -u) send
+        # the password with basic authentication. The username is ignored.
+        if (header := request.headers.get("Authorization")) and (
+            credentials := parse_basic_authorization(header)
+        ):
+            if len(credentials) == 2 and constant_time_compare(
+                credentials[1], settings.SPEAKEASY_PASSWORD
+            ):
+                return get_response(request)
 
         if request.method == "POST" and FIELD_NAME in request.POST:
             if constant_time_compare(

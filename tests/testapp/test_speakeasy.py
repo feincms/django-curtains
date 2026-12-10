@@ -1,3 +1,4 @@
+import base64
 import warnings
 
 from django.conf import settings
@@ -73,3 +74,34 @@ class Speakeasy(TestCase):
     def test_exempt_list(self):
         self.assertEqual(self.client.get("/answer/").status_code, 200)
         self.assertEqual(self.client.get("/other/").status_code, 401)
+
+    def test_basic_auth(self):
+        def auth(value):
+            return {"Authorization": "Basic " + base64.b64encode(value).decode()}
+
+        response = self.client.get("/answer/", headers=auth(b"preview:swordfish"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b"42")
+        self.assertNotIn(COOKIE_NAME, response.cookies)
+
+        # Any username
+        response = self.client.get("/answer/", headers=auth(b":swordfish"))
+        self.assertEqual(response.status_code, 200)
+
+        for value in (b"preview:wrong", b"swordfish", b"swordfish:"):
+            with self.subTest(value=value):
+                response = self.client.get("/answer/", headers=auth(value))
+                self.assertEqual(response.status_code, 401)
+                # Still the form, no basic auth dialog in browsers
+                self.assertEqual(
+                    response["WWW-Authenticate"], 'Form realm="speakeasy"'
+                )
+
+        response = self.client.get(
+            "/answer/", headers={"Authorization": "Bearer swordfish"}
+        )
+        self.assertEqual(response.status_code, 401)
+        response = self.client.get(
+            "/answer/", headers={"Authorization": "Basic !!!"}
+        )
+        self.assertEqual(response.status_code, 401)

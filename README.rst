@@ -53,3 +53,9 @@ Unauthenticated requests get a ``401 Unauthorized`` response containing the
 form. ``SPEAKEASY_EXEMPT`` can be set to a regex or a list of path prefixes to
 exempt from the password requirement, e.g. for health checks:
 ``SPEAKEASY_EXEMPT = ["/healthz", "/readyz"]``.
+
+Clients which cannot fill in the form, e.g. health checks or ``curl -u``, may
+send the password using basic authentication instead. The username is
+ignored. Such requests do not get a cookie; the response is still the form
+without a basic authentication challenge, so browsers never show a login
+dialog.

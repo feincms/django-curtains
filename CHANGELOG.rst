@@ -4,6 +4,9 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
+- ``speakeasy`` also accepts the password via basic authentication (with any
+  username), so health checks and ``curl -u`` work without exempting paths.
+
 0.8.1 (2026-12-09)
 ~~~~~~~~~~~~~~~~~~
 
