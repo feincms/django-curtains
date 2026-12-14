@@ -93,15 +93,11 @@ class Speakeasy(TestCase):
                 response = self.client.get("/answer/", headers=auth(value))
                 self.assertEqual(response.status_code, 401)
                 # Still the form, no basic auth dialog in browsers
-                self.assertEqual(
-                    response["WWW-Authenticate"], 'Form realm="speakeasy"'
-                )
+                self.assertEqual(response["WWW-Authenticate"], 'Form realm="speakeasy"')
 
         response = self.client.get(
             "/answer/", headers={"Authorization": "Bearer swordfish"}
         )
         self.assertEqual(response.status_code, 401)
-        response = self.client.get(
-            "/answer/", headers={"Authorization": "Basic !!!"}
-        )
+        response = self.client.get("/answer/", headers={"Authorization": "Basic !!!"})
         self.assertEqual(response.status_code, 401)
